@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>CARMOI · Tablero de turnos</title>
+    <link rel="icon" href="/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="marca" href="/"><img src="/img/logo.png" alt="Taxi Oficial CARMOI" /></a>
+      <div class="barra-derecha">
+        <span id="conexion" class="conexion">Conectando…</span>
+        <time id="reloj" class="reloj">--:--:--</time>
+        <a class="enlace" href="/admin.html">Administrar</a>
+      </div>
+    </header>
+
+    <section class="portada">
+      <h1>Tablero de posiciones</h1>
+      <p>Turnos en tiempo real · Aeropuerto Santiago SCL 24/7</p>
+    </section>
+
+    <main>
+      <section class="herramientas">
+        <input
+          id="buscar"
+          class="campo"
+          type="search"
+          inputmode="numeric"
+          placeholder="Buscar por móvil"
+          aria-label="Buscar por móvil"
+        />
+      </section>
+
+      <section class="resumen">
+        <article class="siguiente">
+          <span>Siguiente en salir</span>
+          <strong id="siguiente-movil">—</strong>
+          <small id="siguiente-nombre"></small>
+          <small id="siguiente-auto"></small>
+        </article>
+        <article class="dato">
+          <span>En cola</span>
+          <strong id="total">0</strong>
+          <small>móviles</small>
+        </article>
+      </section>
+
+      <div id="cola" class="grilla" aria-live="polite"></div>
+    </main>
+
+    <dialog id="detalle" class="ficha" aria-labelledby="detalle-titulo">
+      <h2 id="detalle-titulo"></h2>
+      <dl id="detalle-datos"></dl>
+      <form method="dialog"><button class="boton">Cerrar</button></form>
+    </dialog>
+
+    <script type="module" src="/js/tablero.js"></script>
+  </body>
+</html>

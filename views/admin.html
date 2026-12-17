@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>CARMOI · Administración</title>
+    <link rel="icon" href="/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+  </head>
+  <body>
+    <header class="barra">
+      <a class="marca" href="/"><img src="/img/logo.png" alt="Taxi Oficial CARMOI" /></a>
+      <div class="barra-derecha">
+        <span id="conexion" class="conexion">Conectando…</span>
+        <time id="reloj" class="reloj">--:--:--</time>
+        <a class="enlace" href="/">Ver tablero</a>
+        <button type="button" id="cerrar-sesion" class="boton">Cerrar sesión</button>
+      </div>
+    </header>
+
+    <section class="portada">
+      <h1>Administración de turnos</h1>
+      <p>Asigna, despacha y ordena los móviles de la cola</p>
+    </section>
+
+    <main>
+      <section class="herramientas">
+        <form id="form-turno" class="formulario">
+          <input
+            id="turno-movil"
+            class="campo campo-corto"
+            type="number"
+            min="1"
+            max="9999"
+            required
+            placeholder="Nº móvil"
+            aria-label="Número de móvil"
+          />
+          <button class="boton boton-primario">Tomar turno</button>
+        </form>
+      </section>
+
+      <section id="acciones" class="acciones" hidden>
+        <strong id="seleccion"></strong>
+        <button type="button" class="boton boton-primario" data-accion="despachar">
+          Despachar
+        </button>
+        <button type="button" class="boton" data-accion="detalle">Ver detalle</button>
+        <button type="button" class="boton" data-accion="primero">Primero</button>
+        <button type="button" class="boton" data-accion="antes">◀ Adelantar</button>
+        <button type="button" class="boton" data-accion="despues">Atrasar ▶</button>
+        <button type="button" class="boton" data-accion="destacar">★ Destacar</button>
+        <button type="button" class="boton boton-peligro" data-accion="salir">
+          Sacar de la cola
+        </button>
+      </section>
+
+      <h2>Cola activa · <span id="total">0</span></h2>
+      <p class="ayuda">
+        Haz clic en un móvil para ver sus acciones, o arrástralo para cambiar su posición.
+      </p>
+      <div id="cola" class="grilla"></div>
+
+      <h2>Fuera de turno</h2>
+      <p class="ayuda">Haz clic en un móvil para que tome turno al final de la cola.</p>
+      <div id="fuera" class="grilla"></div>
+
+      <h2>Conductores</h2>
+      <form id="form-registro" class="formulario">
+        <input
+          id="nuevo-movil"
+          class="campo campo-corto"
+          type="number"
+          min="1"
+          max="9999"
+          required
+          placeholder="Nº móvil"
+          aria-label="Número del nuevo móvil"
+        />
+        <input
+          id="nuevo-nombre"
+          class="campo"
+          type="text"
+          maxlength="60"
+          placeholder="Nombre del conductor"
+          aria-label="Nombre del conductor"
+        />
+        <button class="boton">Registrar</button>
+      </form>
+      <div class="tabla-marco">
+        <table class="tabla">
+          <thead>
+            <tr>
+              <th scope="col">Móvil</th>
+              <th scope="col">Conductor</th>
+              <th scope="col">Teléfono</th>
+              <th scope="col">Vehículo</th>
+              <th scope="col">Patente</th>
+              <th scope="col" aria-label="Acciones"></th>
+            </tr>
+          </thead>
+          <tbody id="conductores"></tbody>
+        </table>
+      </div>
+    </main>
+
+    <dialog id="detalle" class="ficha" aria-labelledby="detalle-titulo">
+      <form id="form-detalle">
+        <h2 id="detalle-titulo"></h2>
+        <fieldset>
+          <legend>Persona</legend>
+          <label
+            >Nombre completo<input class="campo" name="nombre" type="text" maxlength="60"
+          /></label>
+          <label>RUT<input class="campo" name="persona.rut" type="text" maxlength="60" /></label>
+          <label
+            >Teléfono<input class="campo" name="persona.telefono" type="tel" maxlength="60"
+          /></label>
+          <label
+            >Correo<input class="campo" name="persona.email" type="email" maxlength="60"
+          /></label>
+          <label
+            >Clase de licencia<input
+              class="campo"
+              name="persona.licencia"
+              type="text"
+              maxlength="60"
+          /></label>
+          <label
+            >Vencimiento licencia<input
+              class="campo"
+              name="persona.vencimientoLicencia"
+              type="date"
+          /></label>
+        </fieldset>
+        <fieldset>
+          <legend>Auto</legend>
+          <label
+            >Patente<input class="campo" name="auto.patente" type="text" maxlength="60"
+          /></label>
+          <label>Marca<input class="campo" name="auto.marca" type="text" maxlength="60" /></label>
+          <label>Modelo<input class="campo" name="auto.modelo" type="text" maxlength="60" /></label>
+          <label
+            >Año<input class="campo" name="auto.anio" type="number" min="1980" max="2100"
+          /></label>
+          <label>Color<input class="campo" name="auto.color" type="text" maxlength="60" /></label>
+        </fieldset>
+        <p id="detalle-error" class="error-ficha" role="alert"></p>
+        <div class="ficha-botones">
+          <button type="button" id="eliminar" class="boton boton-peligro">
+            Eliminar conductor
+          </button>
+          <button type="button" id="cerrar" class="boton">Cancelar</button>
+          <button class="boton boton-primario">Guardar</button>
+        </div>
+      </form>
+    </dialog>
+
+    <div id="aviso" class="aviso" role="status" hidden></div>
+
+    <script type="module" src="/js/admin.js"></script>
+  </body>
+</html>

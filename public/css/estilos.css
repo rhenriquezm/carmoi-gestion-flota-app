@@ -1,0 +1,567 @@
+/* CARMOI
+   1. Variables  2. Base  3. Componentes  4. Encabezado  5. Tablero
+   6. Administración  7. Ficha y aviso  8. Ingreso */
+
+/* 1. Variables */
+:root {
+  --fondo: #fafafa;
+  --panel: #fff;
+  --borde: #d1d1d1;
+  --texto: #0a0a0a;
+  --suave: #4a4a4a;
+  --negro: #0a0a0a;
+  --rojo: #d32f2f;
+  --azul: #004aad;
+  --azul-suave: #e8f0fc;
+  --titulos: Montserrat, Inter, sans-serif;
+  --radio: 4px;
+}
+
+/* 2. Base */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--texto);
+  font-family:
+    Inter,
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
+}
+
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 24px 20px 96px;
+}
+
+h2 {
+  margin: 40px 0 6px;
+  font: 700 18px var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+h2::after {
+  content: '';
+  display: block;
+  width: 60px;
+  height: 4px;
+  margin: 8px 0;
+  background: var(--negro);
+}
+
+:focus-visible {
+  outline: 3px solid var(--azul);
+  outline-offset: 2px;
+}
+
+/* 3. Componentes */
+.boton,
+.campo {
+  min-height: 44px;
+  padding: 10px 20px;
+  border: 2px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+  color: var(--texto);
+  font: inherit;
+}
+
+.boton {
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 14px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  transition:
+    background 0.3s,
+    color 0.3s;
+}
+
+.boton-primario {
+  border-color: var(--negro);
+  background: var(--negro);
+  color: #fff;
+}
+
+.boton-peligro {
+  border-color: var(--rojo);
+  color: var(--rojo);
+}
+
+.campo-corto {
+  width: 130px;
+}
+
+.formulario {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.ayuda {
+  margin: 0 0 14px;
+  color: var(--suave);
+  font-size: 14px;
+}
+
+.grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(92px, 1fr));
+  gap: 12px;
+  color: var(--suave);
+}
+
+.celda {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  padding: 14px 6px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+  color: var(--texto);
+  font: inherit;
+  cursor: pointer;
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s;
+}
+
+.celda-numero {
+  font: 700 28px var(--titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.celda-pie {
+  color: var(--suave);
+  font-size: 12px;
+  font-weight: 600;
+}
+
+/* El orden importa: estados, y después :hover */
+.celda.primera {
+  border: 2px solid var(--rojo);
+  border-bottom-width: 6px;
+}
+
+.celda.destacada {
+  border-color: var(--azul);
+  background: var(--azul-suave);
+}
+
+.celda.destacada::after {
+  content: '★';
+  position: absolute;
+  top: -9px;
+  color: var(--azul);
+  font-size: 18px;
+}
+
+.celda.inactiva {
+  border-style: dashed;
+  opacity: 0.55;
+}
+
+.celda.seleccionada {
+  box-shadow: 0 0 0 3px var(--azul);
+}
+
+.celda.destino {
+  border: 2px dashed var(--azul);
+}
+
+.celda.cambio {
+  animation: destello 2s ease-out;
+}
+
+.celda:hover {
+  background: var(--negro);
+  color: #fff;
+  transform: translateY(-4px);
+  box-shadow: 0 12px 24px rgb(0 0 0 / 18%);
+}
+
+.celda:hover .celda-pie {
+  color: var(--borde);
+}
+
+@keyframes destello {
+  from {
+    box-shadow: 0 0 0 6px var(--rojo);
+  }
+
+  to {
+    box-shadow: 0 0 0 0 transparent;
+  }
+}
+
+/* 4. Encabezado */
+.barra {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 16px 32px;
+  background: var(--negro);
+  color: #fff;
+}
+
+.marca,
+.barra-derecha {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.marca img {
+  display: block;
+  height: 46px;
+}
+
+.barra .boton {
+  border-color: #fff;
+  background: transparent;
+  color: #fff;
+}
+
+.reloj {
+  font-size: 22px;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.enlace {
+  padding: 10px 18px;
+  border-radius: var(--radio);
+  background: var(--rojo);
+  color: #fff;
+  font-size: 14px;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.conexion {
+  color: #fca5a5;
+  font-size: 13px;
+}
+
+.conexion::before {
+  content: '● ';
+}
+
+.conexion.en-linea {
+  color: #86efac;
+}
+
+.portada {
+  padding: 48px 20px;
+  background:
+    linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
+    url('/img/aeropuerto.jpg') center 60% / cover;
+  color: #fff;
+  text-align: center;
+}
+
+.portada h1 {
+  margin: 0;
+  font: 700 clamp(26px, 5vw, 44px) / 1.15 var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.portada p {
+  margin: 10px 0 0;
+  font-size: 17px;
+}
+
+/* 5. Tablero */
+.herramientas {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  align-items: flex-start;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.resumen {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+  margin-bottom: 22px;
+}
+
+.resumen article {
+  display: flex;
+  flex-direction: column;
+  padding: 18px 28px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+
+.resumen span {
+  font: 700 12px var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.resumen strong {
+  font: 700 56px / 1.15 var(--titulos);
+  font-variant-numeric: tabular-nums;
+}
+
+.resumen .siguiente {
+  flex: 1;
+  min-width: 240px;
+  border-color: var(--negro);
+  border-left: 8px solid var(--rojo);
+  background: var(--negro);
+  color: #fff;
+}
+
+.resumen .siguiente small + small {
+  opacity: 0.75;
+}
+
+.resumen .dato {
+  min-width: 160px;
+  border-bottom: 4px solid var(--azul);
+}
+
+/* 6. Administración */
+.acciones {
+  position: sticky;
+  top: 8px;
+  z-index: 5;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+  padding: 14px;
+  border: 2px solid var(--negro);
+  border-radius: var(--radio);
+  background: var(--panel);
+  box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
+}
+
+.acciones strong {
+  margin-right: auto;
+}
+
+.tabla-marco {
+  overflow-x: auto;
+  margin-top: 12px;
+  border: 1px solid var(--borde);
+  border-radius: var(--radio);
+  background: var(--panel);
+}
+
+.tabla {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+  white-space: nowrap;
+}
+
+.tabla th,
+.tabla td {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--borde);
+  text-align: left;
+}
+
+.tabla th {
+  font: 700 12px var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+.tabla tr:last-child td {
+  border-bottom: 0;
+}
+
+/* 7. Ficha y aviso */
+.ficha {
+  width: min(640px, calc(100% - 24px));
+  max-height: 90vh;
+  padding: 24px;
+  border: 0;
+  border-top: 6px solid var(--rojo);
+  border-radius: var(--radio);
+  color: var(--texto);
+  box-shadow: 0 24px 60px rgb(0 0 0 / 35%);
+}
+
+.ficha::backdrop {
+  background: rgb(0 0 0 / 65%);
+}
+
+.ficha h2 {
+  margin-top: 0;
+}
+
+.ficha dl {
+  display: grid;
+  grid-template-columns: max-content 1fr;
+  gap: 8px 20px;
+}
+
+.ficha dt {
+  color: var(--suave);
+}
+
+.ficha dd {
+  margin: 0;
+  font-weight: 700;
+}
+
+.ficha fieldset {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 12px;
+  margin: 0 0 16px;
+  padding: 16px 0 0;
+  border: 0;
+  border-top: 1px solid var(--borde);
+}
+
+.ficha legend {
+  padding-right: 10px;
+  font: 700 13px var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.ficha label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.ficha .campo {
+  width: 100%;
+  font-weight: 400;
+}
+
+.ficha-botones {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.ficha-botones .boton-peligro {
+  margin-right: auto;
+}
+
+.error-ficha {
+  margin: 0 0 8px;
+  color: var(--rojo);
+  font-weight: 600;
+}
+
+.aviso {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 12px 22px;
+  border-radius: var(--radio);
+  background: var(--azul);
+  color: #fff;
+  font-weight: 600;
+  box-shadow: 0 8px 24px rgb(0 0 0 / 25%);
+}
+
+.aviso.error {
+  background: var(--rojo);
+}
+
+/* 8. Ingreso */
+.ingreso {
+  display: grid;
+  place-items: center;
+  min-height: 100vh;
+  padding: 16px;
+  background:
+    linear-gradient(rgb(0 0 0 / 65%), rgb(0 0 0 / 65%)),
+    url('/img/aeropuerto.jpg') center / cover fixed;
+}
+
+.ingreso-caja {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  width: min(380px, 100%);
+  padding: 28px;
+  border-top: 6px solid var(--rojo);
+  border-radius: var(--radio);
+  background: var(--panel);
+  text-align: center;
+}
+
+.ingreso-logo {
+  margin: -28px -28px 0;
+  padding: 20px;
+  background: var(--negro);
+}
+
+.ingreso-logo img {
+  display: block;
+  height: 46px;
+  margin: 0 auto;
+}
+
+.ingreso h1 {
+  margin: 6px 0 0;
+  font: 700 18px var(--titulos);
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+.ingreso label {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: left;
+}
+
+.ingreso a {
+  color: var(--azul);
+  font-size: 14px;
+}
+
+.ingreso .error-ficha {
+  margin: 0;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

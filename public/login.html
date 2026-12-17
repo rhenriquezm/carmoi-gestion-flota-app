@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#0a0a0a" />
+    <title>CARMOI · Ingresar</title>
+    <link rel="icon" href="/img/logo.png" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Montserrat:wght@600;700&display=swap"
+    />
+    <link rel="stylesheet" href="/css/estilos.css" />
+  </head>
+  <body class="ingreso">
+    <form id="form-ingreso" class="ingreso-caja">
+      <a class="ingreso-logo" href="/"><img src="/img/logo.png" alt="Taxi Oficial CARMOI" /></a>
+      <h1>Administración</h1>
+      <label
+        >Usuario<input
+          class="campo"
+          name="usuario"
+          autocomplete="username"
+          autocapitalize="none"
+          required
+          autofocus
+      /></label>
+      <label
+        >Contraseña<input
+          class="campo"
+          name="contrasena"
+          type="password"
+          autocomplete="current-password"
+          required
+      /></label>
+      <p id="error" class="error-ficha" role="alert"></p>
+      <button class="boton boton-primario">Ingresar</button>
+      <a href="/">Volver al tablero</a>
+    </form>
+    <script type="module" src="/js/login.js"></script>
+  </body>
+</html>
