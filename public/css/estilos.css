@@ -247,14 +247,21 @@ h2::after {
   font-variant-numeric: tabular-nums;
 }
 
+/* Mismo aspecto que .boton para que no desentone al lado de "Cerrar sesión" */
 .enlace {
-  padding: 10px 18px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 20px;
   border-radius: var(--radio);
   background: var(--rojo);
   color: #fff;
   font-size: 14px;
   font-weight: 700;
+  letter-spacing: 1px;
   text-decoration: none;
+  text-transform: uppercase;
 }
 
 .conexion {
@@ -654,7 +661,6 @@ h2::after {
     padding: 10px 8px;
     font-size: 13px;
     letter-spacing: 0.5px;
-    text-align: center;
     white-space: nowrap;
   }
 
