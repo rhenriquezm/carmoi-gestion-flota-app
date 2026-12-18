@@ -271,12 +271,47 @@ h2::after {
 }
 
 .portada {
-  padding: 48px 20px;
-  background:
-    linear-gradient(rgb(0 0 0 / 60%), rgb(0 0 0 / 60%)),
-    url('/img/aeropuerto.jpg') center 60% / cover;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  padding: 72px 20px;
+  background: #0a0a0a;
   color: #fff;
   text-align: center;
+}
+
+/* Fotos que se alternan detrás del título */
+.carrusel,
+.carrusel::after {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+}
+
+.carrusel::after {
+  content: '';
+  background: rgb(0 0 0 / 60%);
+}
+
+.carrusel img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 55%;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.carrusel img.activa {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carrusel img {
+    transition: none;
+  }
 }
 
 .portada h1 {

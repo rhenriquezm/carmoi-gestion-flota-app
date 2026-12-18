@@ -1,0 +1,71 @@
+name: CI/CD
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+concurrency:
+  group: deploy-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  check:
+    name: Lint, formato y tests
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run check
+
+  deploy:
+    name: Deploy por FTP
+    needs: check
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    environment: production
+    steps:
+      - uses: actions/checkout@v4
+
+      # El proyecto no tiene dependencias de producción, no hace falta
+      # subir node_modules. data/ (base de datos) y .env viven solo en el servidor.
+      - name: Subir archivos
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
+        with:
+          server: ${{ secrets.FTP_SERVER }}
+          username: ${{ secrets.FTP_USERNAME }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          port: 21
+          protocol: ftp
+          server-dir: /flota/
+          exclude: |
+            **/.git*
+            **/.git*/**
+            .github/**
+            node_modules/**
+            data/**
+            tmp/**
+            test/**
+            .env
+            .env.*
+            **/.DS_Store
+            .editorconfig
+            .prettierrc.json
+            .prettierignore
+            eslint.config.js
+            iniciar.command
+            README.md
+
+      # Passenger reinicia la app al cambiar tmp/restart.txt
+      - name: Reiniciar aplicación
+        run: |
+          date -u +%FT%TZ > restart.txt
+          curl --fail --ftp-create-dirs \
+            --user "${{ secrets.FTP_USERNAME }}:${{ secrets.FTP_PASSWORD }}" \
+            -T restart.txt "ftp://${{ secrets.FTP_SERVER }}/flota/tmp/restart.txt"

@@ -24,7 +24,10 @@
     </header>
 
     <section class="portada">
-      <h1>Tablero de posiciones</h1>
+      <div id="carrusel" class="carrusel" aria-hidden="true">
+        <img src="/img/carrousel/1.jpg" alt="" class="activa" />
+      </div>
+      <h1>Tablero CARMOI</h1>
       <p>Turnos en tiempo real · Aeropuerto Santiago SCL 24/7</p>
     </section>
 
@@ -47,14 +50,12 @@
           <small id="siguiente-nombre"></small>
           <small id="siguiente-auto"></small>
         </article>
-        <article class="dato">
-          <span>En cola</span>
-          <strong id="total">0</strong>
-          <small>móviles</small>
-        </article>
       </section>
 
       <div id="cola" class="grilla" aria-live="polite"></div>
+
+      <h2>Fuera de turno</h2>
+      <div id="fuera" class="grilla" aria-live="polite"></div>
     </main>
 
     <dialog id="detalle" class="ficha" aria-labelledby="detalle-titulo">
@@ -63,6 +64,7 @@
       <form method="dialog"><button class="boton">Cerrar</button></form>
     </dialog>
 
+    <script type="module" src="/js/portada.js"></script>
     <script type="module" src="/js/tablero.js"></script>
   </body>
 </html>

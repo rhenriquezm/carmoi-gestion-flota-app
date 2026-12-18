@@ -29,7 +29,6 @@ function pintarResumen() {
   const [primero] = datos.cola;
   const siguiente = primero === undefined ? null : buscarConductor(datos, primero);
 
-  $('total').textContent = datos.cola.length;
   $('siguiente-movil').textContent = siguiente ? formato(primero) : '—';
   $('siguiente-nombre').textContent = siguiente ? siguiente.nombre : 'Sin móviles en cola';
   $('siguiente-auto').textContent = siguiente ? describirAuto(siguiente) : '';
@@ -48,6 +47,15 @@ function pintarCola() {
 
   const vacio = filtro ? 'Ese móvil no está en la cola.' : 'No hay móviles en la cola.';
   $('cola').replaceChildren(...(celdas.length ? celdas : [vacio]));
+
+  const fuera = datos.conductores.flatMap(({ movil }) => {
+    if (datos.cola.includes(movil) || (filtro && !String(movil).includes(filtro))) return [];
+    const boton = celda(buscarConductor(datos, movil));
+    boton.classList.add('inactiva');
+    boton.addEventListener('click', () => verDetalle(movil));
+    return [boton];
+  });
+  $('fuera').replaceChildren(...(fuera.length ? fuera : ['No hay móviles fuera de turno.']));
 }
 
 buscar.addEventListener('input', () => {
