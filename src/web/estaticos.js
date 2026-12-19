@@ -8,6 +8,7 @@ const TIPOS = {
   '.jpg': 'image/jpeg',
   '.js': 'text/javascript; charset=utf-8',
   '.png': 'image/png',
+  '.svg': 'image/svg+xml',
 };
 
 export async function enviarArchivo(res, archivo, cabeceras = {}) {
